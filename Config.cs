@@ -14,8 +14,6 @@ namespace Timers
         [Description("The ID of the server specific setting, only change this if it conflicts with another plugin.")]
         public int ServerSpecificSettingId { get; set; } = 333;
         
-        [Description("The space between each timer, in Ems.")]
-        public int SpaceBetweenTimers { get; set; } = 16;
         public bool Debug { get; set; } = false;
     }
 }

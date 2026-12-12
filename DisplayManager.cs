@@ -1,17 +1,14 @@
-﻿using System.Text;
-using DisplayKit.Elements;
+﻿using DisplayKit.Elements;
 using DisplayKit.Enums;
 using LabApi.Features.Extensions.DisplayKit;
 using LabApi.Features.Wrappers;
 using MEC;
-using NorthwoodLib.Pools;
 using PlayerRoles;
 using Respawning;
 using Respawning.Waves;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UserSettings.ServerSpecific;
-using Logger = LabApi.Features.Console.Logger;
 
 namespace Timers
 {
@@ -27,9 +24,9 @@ namespace Timers
 
         public static DisplayCanvas Canvas = null!;
 
-        private static DisplayText LeftText = null!;
+        private static DisplayText _leftText = null!;
 
-        private static DisplayText RightText = null!;
+        private static DisplayText _rightText = null!;
         
         public static void CreateCanvas()
         {
@@ -49,10 +46,10 @@ namespace Timers
             root.JustifyContent(Justify.SpaceBetween);
 
             DisplayElement leftElement = root.AddElement();
-            LeftText = leftElement.AddText();
+            _leftText = leftElement.AddText();
 
             DisplayElement rightElement = root.AddElement();
-            RightText = rightElement.AddText();
+            _rightText = rightElement.AddText();
             
             Canvas.Spawn();
         }
@@ -110,8 +107,8 @@ namespace Timers
                 TimeSpan chaosTime = ChaosRespawnTime() + TimeSpan.FromSeconds(13);
                 if (chaosTime < TimeSpan.Zero) chaosTime = TimeSpan.Zero;
 
-                LeftText.Content = TimerText(ntfTime);
-                RightText.Content = TimerText(chaosTime);
+                _leftText.Content = TimerText(ntfTime);
+                _rightText.Content = TimerText(chaosTime);
 
                 SpawnableWaveBase? next = WaveManager._nextWave;
                 
@@ -121,20 +118,20 @@ namespace Timers
                 switch (next.TargetFaction)
                 {
                     case Faction.FoundationStaff when ntfTime.TotalSeconds <= 18:
-                        RightText.WithTextColor(Color.white);
-                        LeftText.WithTextColor(Config.NtfSpawnColor);
+                        _rightText.WithTextColor(Color.white);
+                        _leftText.WithTextColor(Config.NtfSpawnColor);
                         break;
                     case Faction.FoundationEnemy when chaosTime.TotalSeconds <= 13:
-                        LeftText.WithTextColor(Color.white);
-                        RightText.WithTextColor(Config.ChaosSpawnColor);
+                        _leftText.WithTextColor(Color.white);
+                        _rightText.WithTextColor(Config.ChaosSpawnColor);
                         break;
                     case Faction.SCP:
                     case Faction.Unclassified:
                     case Faction.Flamingos:
                         break;
                     default:
-                        LeftText.WithTextColor(Color.white);
-                        RightText.WithTextColor(Color.white);
+                        _leftText.WithTextColor(Color.white);
+                        _rightText.WithTextColor(Color.white);
                         break;
                 }
             }
