@@ -30,26 +30,21 @@ namespace Timers
         
         public static void CreateCanvas()
         {
-            Canvas = DisplayCanvas.Create();
-            Canvas.DefaultVisibility = CanvasVisibility.Hidden;
+            Canvas = DisplayCanvas.Create()
+                .HideByDefault()
+                .WithWidth(new(100, LengthUnit.Percent))
+                .WithFont(Color.white, new(30, LengthUnit.Pixel), FontType.RobotoThin)
+                .WithMarginTop(new(2.5f, LengthUnit.Percent))
+                .CenterChildren();
 
-            Canvas.WithWidth(new(100, LengthUnit.Percent));
-            Canvas.WithFont(new Length(30, LengthUnit.Pixel), FontType.RobotoThin);
-            Canvas.WithTextColor(Color.white);
-            Canvas.WithMarginTop(new(2.5f, LengthUnit.Percent));
-            Canvas.CenterChildren();
+            DisplayElement root = Canvas.AddElement()
+                .WithWidth(new(35.5f, LengthUnit.Percent))
+                .FlexRow()
+                .JustifyContent(Justify.SpaceBetween);
 
-            DisplayElement root = Canvas.AddElement();
+            _leftText = root.AddElement().AddText();
 
-            root.WithWidth(new(35.5f, LengthUnit.Percent));
-            root.FlexRow();
-            root.JustifyContent(Justify.SpaceBetween);
-
-            DisplayElement leftElement = root.AddElement();
-            _leftText = leftElement.AddText();
-
-            DisplayElement rightElement = root.AddElement();
-            _rightText = rightElement.AddText();
+            _rightText = root.AddElement().AddText();
             
             Canvas.Spawn();
         }
