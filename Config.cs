@@ -1,15 +1,15 @@
 ﻿using System.ComponentModel;
-using System.Drawing;
+using UnityEngine;
 
 namespace Timers
 {
     public class Config
     {
         [Description("The color of the Chaos timer when Chaos are spawning.")]
-        public Color ChaosSpawnColor = Color.Green;
+        public Color ChaosSpawnColor = Color.darkGreen;
 
         [Description("The color of the NTF timer when NTF are spawning.")]
-        public Color NtfSpawnColor = Color.Blue;
+        public Color NtfSpawnColor = Color.darkBlue;
 
         [Description("The ID of the server specific setting, only change this if it conflicts with another plugin.")]
         public int ServerSpecificSettingId { get; set; } = 333;

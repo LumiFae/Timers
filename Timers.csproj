@@ -15,18 +15,20 @@
         <OutputPath>bin\</OutputPath>
     </PropertyGroup>
     <ItemGroup>
-        <Reference Include="Assembly-CSharp" HintPath="$(SL_REFERENCES)\Assembly-CSharp.dll" Private="false" Publicize="true" />
-        <Reference Include="Assembly-CSharp-firstpass" HintPath="$(SL_REFERENCES)\Assembly-CSharp-firstpass.dll" Private="false" />
-        <Reference Include="Pooling" HintPath="$(SL_REFERENCES)\Pooling.dll" Private="false" />
-        <Reference Include="Mirror" HintPath="$(SL_REFERENCES)\Mirror.dll" Private="false" />
-        <Reference Include="UnityEngine" HintPath="$(SL_REFERENCES)\UnityEngine.dll" Private="false" />
-        <Reference Include="UnityEngine.CoreModule" HintPath="$(SL_REFERENCES)\UnityEngine.CoreModule.dll" Private="false" />
-        <Reference Include="UnityEngine.PhysicsModule" HintPath="$(SL_REFERENCES)\UnityEngine.PhysicsModule.dll" Private="false" />
-        <Reference Include="NorthwoodLib" HintPath="$(SL_REFERENCES)\NorthwoodLib.dll" Private="false" />
+        <Reference Include="Northwood.SCPSL" Publicize="true" />
+        <Reference Include="DigitalDust" />
+        <Reference Include="Pooling" />
+        <Reference Include="Mirror" />
+        <Reference Include="CommandSystem.Core" />
+        <Reference Include="UnityEngine" />
+        <Reference Include="UnityEngine.CoreModule" />
+        <Reference Include="UnityEngine.PhysicsModule" />
+        <Reference Include="UnityEngine.UIElementsModule" />
+        <Reference Include="UnityEngine.TextRenderingModule" />
+        <Reference Include="NorthwoodLib" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="RueI" Version="3.1.2" />
-        <PackageReference Include="Northwood.LabAPI" Version="1.1.3" />
+        <PackageReference Include="Northwood.LabAPI" Version="2.0.0-beta.1" />
         <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" ExcludeAssets="runtime" ReferenceOutputAssembly="false" Private="true" />
     </ItemGroup>
 </Project>
