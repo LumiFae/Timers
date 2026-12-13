@@ -1,4 +1,5 @@
 ﻿using LabApi.Events.CustomHandlers;
+using LabApi.Features;
 using LabApi.Features.Console;
 using UserSettings.ServerSpecific;
 using LabApi.Loader;
@@ -14,7 +15,7 @@ namespace Timers
         public override Version Version => new(2, 0, 0);
         
         public override string Description { get; } = "Adds countdown timers to the respawn UI";
-        public override Version RequiredApiVersion { get; } = new (1, 0, 2);
+        public override Version RequiredApiVersion { get; } = new (LabApiProperties.CompiledVersion);
 
         public static Plugin Instance { private set; get; } = null!;
 

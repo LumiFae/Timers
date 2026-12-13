@@ -28,7 +28,7 @@
         <Reference Include="NorthwoodLib" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Northwood.LabAPI" Version="2.0.0-beta.1" />
+        <PackageReference Include="Northwood.LabAPI" Version="2.0.0-beta.2" />
         <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" ExcludeAssets="runtime" ReferenceOutputAssembly="false" Private="true" />
     </ItemGroup>
 </Project>
