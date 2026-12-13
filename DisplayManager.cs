@@ -34,11 +34,11 @@ namespace Timers
                 .HideByDefault()
                 .WithWidth(new(100, LengthUnit.Percent))
                 .WithFont(Color.white, new(30, LengthUnit.Pixel), FontType.RobotoThin)
-                .WithMarginTop(new(2.5f, LengthUnit.Percent))
+                .WithMarginTop(new(3.5f, LengthUnit.Percent))
                 .CenterChildren();
 
             DisplayElement root = Canvas.AddElement()
-                .WithWidth(new(35.5f, LengthUnit.Percent))
+                .WithWidth(new(40f, LengthUnit.Percent))
                 .FlexRow()
                 .JustifyContent(Justify.SpaceBetween);
 

@@ -41,5 +41,15 @@ namespace Timers
             
             Logger.Debug($"Player settings updated, round is {(Round.IsRoundStarted ? "started" : "not started")}", Plugin.Instance.Config.Debug);
         }
+
+        public override void OnServerRoundRestarted()
+        {
+            DisplayManager.Canvas.Destroy();
+        }
+
+        public override void OnServerWaitingForPlayers()
+        {
+            DisplayManager.CreateCanvas();
+        }
     }
 }

@@ -40,8 +40,6 @@ namespace Timers
             ServerSpecificSettingsSync.DefinedSettings = [..ServerSpecificSettingsSync.DefinedSettings ?? [], header, Setting];
                 
             ServerSpecificSettingsSync.SendToAll();
-            
-            DisplayManager.CreateCanvas();
         }
 
         public override void Disable()
